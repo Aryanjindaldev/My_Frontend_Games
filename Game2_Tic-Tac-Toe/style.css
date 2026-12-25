@@ -69,11 +69,12 @@ h1 {
 
 .winner-msg {
     display: flex;
-    /* display: none; */
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    gap: 2rem;
+    margin-top: 18rem;
+    gap: 6rem;
+    margin-bottom: 15rem;
 }
 
 .msg {
@@ -107,4 +108,9 @@ h1 {
 
 #reset-game:hover {
     background-color: #c77dff;
+}
+
+
+.hide {
+    display: none;
 }
