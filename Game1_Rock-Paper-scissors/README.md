@@ -2,10 +2,6 @@
 
 A simple and interactive **Rock Paper Scissors** game built using HTML, CSS, and JavaScript. Play against the computer, make your move, and see who wins!
 
-## 🎮 Live Demo
-
-[Play Rock Paper Scissors](YOUR_LIVE_DEMO_LINK)
-
 ## 📌 About the Project
 
 This project is a browser-based Rock Paper Scissors game where users compete against a computer. The computer randomly generates its choice, and the winner is decided according to the classic game rules.
