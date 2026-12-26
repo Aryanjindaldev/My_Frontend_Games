@@ -6,6 +6,7 @@ const msg = document.querySelector("#msg")
 const results = document.querySelector(".results")
 const userScorepara = document.querySelector("#user")
 const computerScorepara = document.querySelector("#computer")
+const resetBtn = document.querySelector("#reset")
 
 const gamedraw = () => {
     msg.innerText = "Game Draw. Try Again"
@@ -66,4 +67,17 @@ choices.forEach((choice) => {
         const userChoice = choice.getAttribute("id")
         playgame(userChoice)
     })
+})
+
+
+resetBtn.addEventListener("click", () => {
+    userScore = 0
+    computerScore = 0
+    userScorepara.innerText = userScore
+    computerScorepara.innerText = computerScore
+    msg.innerText = "Play Your Move"
+    msg.style.backgroundColor = "#081b31"
+    results.style.backgroundColor = "#081b31"
+    
+
 })
