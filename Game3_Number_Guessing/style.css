@@ -9,6 +9,7 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    flex-direction: column;
 }
 
 main {
@@ -18,6 +19,7 @@ main {
     align-items: center;
     height: 600px;
     width: 600px;
+    /* margin-bottom: 3rem; */
     border-radius: 20px;
 }
 
@@ -137,4 +139,28 @@ button:hover {
 .buttons {
     display: flex;
     gap: 3rem;
+}
+
+
+
+.winner-msg {
+    
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 15rem;
+    margin-bottom: 30rem;
+}
+
+#msg {
+    font-size: 65px;
+    font-weight: 500;
+    color: #c084fc;
+}
+
+.new-border {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 7rem;
 }

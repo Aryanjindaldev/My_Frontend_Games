@@ -1,15 +1,18 @@
 let remainingAttempts = 10
+const main = document.querySelector("main")
 const checkBtn = document.querySelector("#check")
 const previousBorder = document.querySelector(".previous-guess-border")
 const previousGuesspara = document.querySelector("#previous")
 const gameResult = document.querySelector(".game-result")
-const msg = document.querySelector("#msg")
+const hint = document.querySelector("#hint")
 const userInput = document.querySelector("#input")
 const remainingAttemptspara = document.querySelector("#remain")
 const resetbtn = document.querySelector("#reset")
 const newBtnBorder = document.querySelector(".new-border")
 const newgameBtn = document.querySelector("#new")
 const guessNo = Number(userInput.value)
+const winnerMsg = document.querySelector(".winner-msg")
+const msg = document.querySelector("#msg")
 const inputBorder = document.querySelector(".input-border")
 
 let randomNo = Math.floor((Math.random() * 100) + 1)
@@ -17,35 +20,45 @@ let randomNo = Math.floor((Math.random() * 100) + 1)
 const checkGuess =  (guessNo, randomNo) => {
     if (userInput.value.trim() !== "")
         if (guessNo === randomNo){
-            msg.innerText = "You got it right"
+            hint.innerText = "You got it right"
             diabled()
+            showWinner()
             newBtnBorder.classList.remove("hide")
         }
         else if (guessNo > 100 || guessNo <= 0) {
-            msg.innerText = "Guess between 1 to 100"
+            hint.innerText = "Guess between 1 to 100"
             changeGuess(guessNo)
             remaining()
             resetInput()
         }
         else if (guessNo > randomNo) {
-            msg.innerText = "Guess a Low no."
+            hint.innerText = "Guess a Low no."
             changeGuess(guessNo)
             remaining()
             resetInput()
             // msg.style.backgroundColor = "#8b5cf6"
         }
         else {
-            msg.innerText = "Guess a High no."
+            hint.innerText = "Guess a High no."
             changeGuess(guessNo)
             remaining()
             resetInput()
         }
         if (remainingAttempts === 0) {
-            msg.innerText = "You Lose"
+            hint.innerText = "You Lose"
             diabled()
+            showWinner()
+            msg.innerText = "You Lose!!!"
             newBtnBorder.classList.remove("hide")
         }
 } 
+
+
+const showWinner = () => {
+    winnerMsg.classList.remove("hide")
+    msg.innerText = "Congratulations. You got it right!!!"
+    main.style.marginBottom = "3rem"
+}
 
 const diabled = () => {
     userInput.disabled = true
@@ -70,7 +83,9 @@ const changeGuess =  (guessNo) => {
 resetbtn.addEventListener("click", () => {
     previousBorder.classList.add("hide")
     gameResult.classList.add("hide")
+    winnerMsg.classList.add("hide")
     remainingAttempts = 10
+    main.style.marginBottom = "0"
     randomNo = Math.floor((Math.random() * 100) + 1)
     remainingAttemptspara.innerText = remainingAttempts
 })
@@ -83,9 +98,11 @@ newgameBtn.addEventListener("click", () => {
     randomNo = Math.floor((Math.random() * 100) + 1)
     userInput.disabled = false
     checkBtn.disabled = false
-    resetbtn.diabled = false
+    resetbtn.disabled = false
     remainingAttempts = 10
+    main.style.marginBottom = "0"
     remainingAttemptspara.innerText = remainingAttempts
+    winnerMsg.classList.add("hide")
 })
 
 

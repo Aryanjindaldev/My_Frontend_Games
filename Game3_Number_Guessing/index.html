@@ -7,6 +7,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="winner-msg hide">
+        <p id="msg">Winner</p>
+        <div class="new-border">
+            <button  id="new">New Game</button>
+        </div>
+    </div>
     <main>
         <div class="heading">
             <h1>Number Guessing</h1>
@@ -19,7 +25,7 @@
         </div>
         <div class="check-border">
             <div class="game-result hide">
-                <p id="msg">Good</p>
+                <p id="hint">Good</p>
             </div>
             
             <button id="check">Check Guess</button>
@@ -33,9 +39,6 @@
             </div>
         </div>
         <div class="buttons">
-            <div class="new-border hide">
-                <button  id="new">New Game</button>
-            </div>
             <div class="reset-border">
                 <button id="reset">Reset Game</button>
             </div>
